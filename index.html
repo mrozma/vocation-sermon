@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>與主同行的人生：聖召觀</title>
+<style>
+  :root{
+    --night:#0f1b2d; --night2:#18294a; --ink:#f3ede2; --dim:#a9b4c6;
+    --amber:#f2a541; --coral:#e8735a; --teal:#5fb7b0; --line:rgba(243,237,226,.18);
+    --font:"Microsoft JhengHei","微軟正黑體","Noto Sans TC","PingFang TC","Heiti TC",sans-serif;
+    --serif:"Noto Serif TC","PMingLiU","新細明體",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#070d17;color:var(--ink);font-family:var(--font);overflow:hidden}
+  #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:1600px;height:900px;flex:none;transform-origin:center center;
+    background:radial-gradient(ellipse at 30% 20%,var(--night2),var(--night) 70%);overflow:hidden;border-radius:6px}
+  .slide{position:absolute;inset:0;padding:90px 120px;display:none;flex-direction:column;justify-content:center}
+  .slide.active{display:flex}
+  .slide.active > *:not(.notes){animation:rise .6s ease both}
+  .slide.active > *:nth-child(2){animation-delay:.12s}
+  .slide.active > *:nth-child(3){animation-delay:.24s}
+  .slide.active > *:nth-child(4){animation-delay:.36s}
+  .slide.active > *:nth-child(5){animation-delay:.48s}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .notes{display:none}
+  .kicker{font-size:28px;letter-spacing:.3em;color:var(--amber);margin-bottom:22px}
+  h1{font-size:96px;line-height:1.2;font-weight:800;letter-spacing:.04em}
+  h2{font-size:66px;line-height:1.25;font-weight:800;margin-bottom:34px}
+  p,li{font-size:38px;line-height:1.6}
+  .sub{font-size:40px;color:var(--dim);margin-top:26px}
+  .accent{color:var(--amber)} .coral{color:var(--coral)} .teal{color:var(--teal)}
+  .big{font-size:76px;font-weight:800;line-height:1.35}
+  .center{align-items:center;text-align:center}
+  .ref{font-size:30px;color:var(--amber);margin-top:26px;letter-spacing:.08em}
+  .verse{font-family:var(--serif);font-size:50px;line-height:1.6;border-left:8px solid var(--amber);padding-left:40px}
+  .quote{font-size:42px;line-height:1.65;padding:40px 50px;background:rgba(255,255,255,.05);border-radius:20px;border:1px solid var(--line)}
+  .quote .who{display:block;font-size:28px;color:var(--dim);margin-top:20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:10px}
+  .card{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:40px 44px}
+  .card h3{font-size:46px;margin-bottom:20px}
+  .card p,.card li{font-size:34px}
+  .refs h2{font-size:56px;margin-bottom:30px} .refs .card{padding:28px 36px} .refs .card h3{font-size:34px;margin-bottom:12px} .refs .card li{font-size:25px;line-height:1.7}
+  .card ul{list-style:none} .card li::before{content:"・";color:var(--amber)}
+  .chips{display:flex;flex-wrap:wrap;gap:24px;margin-top:30px}
+  .chip{font-size:40px;padding:16px 34px;border-radius:999px;border:2px solid var(--line);background:rgba(255,255,255,.05)}
+  .chip.hot{border-color:var(--amber);color:var(--amber)}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px}
+  .orb{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    font-size:54px;font-weight:800;border:4px solid currentColor}
+  .orb small{font-size:28px;font-weight:400;color:var(--ink);margin-top:14px;line-height:1.4;padding:0 30px}
+  .step{display:flex;align-items:center;gap:26px;margin:14px 0;font-size:38px}
+  .step b{display:inline-flex;width:64px;height:64px;border-radius:50%;background:var(--amber);color:var(--night);align-items:center;justify-content:center;font-size:32px;flex:none}
+  /* flashlight */
+  #s-lamp{background:#03060b;cursor:none}
+  #s-lamp .dark-content{position:absolute;inset:0;padding:90px 120px;display:flex;flex-direction:column;justify-content:center;
+    -webkit-mask-image:radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),#000 40%,transparent 100%);
+            mask-image:radial-gradient(circle 340px at var(--mx,50%) var(--my,50%),#000 40%,transparent 100%)}
+  #s-lamp .glow{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle 360px at var(--mx,50%) var(--my,50%),rgba(242,165,65,.20),transparent 70%)}
+  .path{position:absolute;left:540px;bottom:0;width:520px;height:900px;
+    background:linear-gradient(to top,rgba(242,165,65,.35),rgba(242,165,65,0) 80%);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+  /* journey line */
+  .journey{display:flex;align-items:flex-end;justify-content:space-between;margin-top:10px;margin-bottom:70px;position:relative;height:330px}
+  .journey::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:4px dashed var(--line)}
+  .jstop{position:relative;width:22%;text-align:center}
+  .jstop .dot{width:46px;height:46px;border-radius:50%;margin:0 auto 18px;background:var(--dim)}
+  .jstop:last-child .dot{background:var(--amber);box-shadow:0 0 30px var(--amber)}
+  .jstop .t{font-size:40px;font-weight:800}
+  .jstop .d{font-size:28px;color:var(--dim);margin-top:8px}
+  .down{transform:translateY(30px)} .up{transform:translateY(-60px)}
+  /* masks */
+  .masks{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
+  .mask{font-size:36px;padding:18px 30px;border-radius:18px;background:rgba(95,183,176,.12);border:2px solid rgba(95,183,176,.5)}
+  .footer-hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:20px;color:rgba(169,180,198,.6)}
+  /* chrome */
+  #counter{position:fixed;right:18px;bottom:12px;font-size:14px;color:rgba(243,237,226,.45);font-family:var(--font);z-index:5}
+  #progress{position:fixed;left:0;top:0;height:4px;background:var(--amber);z-index:5;transition:width .3s}
+  #notesPanel{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(7,13,23,.96);border-top:2px solid var(--amber);
+    padding:18px 28px;font-size:18px;line-height:1.7;display:none;z-index:6;white-space:pre-line}
+  #notesPanel.show{display:block}
+  #help{position:fixed;left:18px;bottom:12px;font-size:13px;color:rgba(243,237,226,.35);z-index:5}
+  @media print{ #counter,#progress,#help,#notesPanel{display:none} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide center">
+  <div class="kicker">大專團契・週五分享</div>
+  <h1>與主同行的人生</h1>
+  <div class="big accent" style="font-size:64px;margin-top:10px">聖召觀</div>
+  <p class="sub">在人生的十字路口，神怎麼帶領我？</p>
+  <aside class="notes">開場問安，謝謝邀請。先不要急著講主題，直接進入下一張的互動。</aside>
+</section>
+
+<!-- 2 十字路口 -->
+<section class="slide">
+  <div class="kicker">先舉個手</div>
+  <h2>你現在站在哪個十字路口？</h2>
+  <div class="chips">
+    <span class="chip">要不要轉系？</span><span class="chip">考研還是工作？</span>
+    <span class="chip">實習選哪家？</span><span class="chip">要不要出國？</span>
+    <span class="chip">這段感情要繼續嗎？</span><span class="chip">畢業後住哪裡？</span>
+    <span class="chip hot">……其實我也不知道要什麼</span>
+  </div>
+  <aside class="notes">【0:00–2:30 開場】逐一念出選項，請正在煩惱的人舉手。最後一個「其實我也不知道要什麼」通常最多人笑著舉手——順勢說：今天不是要給你答案，而是要介紹一位一路同行的主。</aside>
+</section>
+
+<!-- 3 先看到答案 -->
+<section class="slide">
+  <div class="kicker">我們最想要的是……</div>
+  <h2>「先讓我看到答案！」</h2>
+  <div class="grid2">
+    <div class="card"><h3 class="coral">廟口版</h3><ul><li>擲筊、抽籤</li><li>算命、看八字</li><li>問神明指點迷津</li></ul></div>
+    <div class="card"><h3 class="teal">IG 版</h3><ul><li>星座運勢、塔羅</li><li>MBTI 決定人生</li><li>「神啊，給我一個記號！」</li></ul></div>
+  </div>
+  <aside class="notes">不用批判，帶點幽默。論文第一章提到：台灣民間信仰倚重算命「指點迷津」來緩和焦慮；現代人則把信心交給科技和技術。兩者其實是同一個渴望：想先掌握未來，降低不確定。基督徒也會用「屬靈版」：隨便翻一節經文、要神給記號。</aside>
+</section>
+
+<!-- 4 手電筒 -->
+<section class="slide" id="s-lamp">
+  <div class="path"></div>
+  <div class="dark-content center">
+    <div class="verse" style="border:none;padding:0;font-size:58px">你的話是我腳前的燈，<br>是我路上的光。</div>
+    <div class="ref">詩篇 119:105</div>
+  </div>
+  <div class="glow"></div>
+  <div class="footer-hint">（移動滑鼠：燈只照亮腳前）</div>
+  <aside class="notes">道具（可選）：把燈關掉，拿手電筒照地板。「神給我們的不是無人機空拍圖，而是一盞燈——照亮的是下一步。」在這頁移動滑鼠，光圈只照亮一小塊，讓大家體會。</aside>
+</section>
+
+<!-- 5 為什麼神不直接告訴我 -->
+<section class="slide">
+  <div class="kicker">一、神不給地圖，祂給自己</div>
+  <h2>為什麼神不直接告訴我答案？</h2>
+  <p class="verse" style="font-size:44px">神啊，你實在是自隱的神。<span class="ref" style="font-size:26px;margin-left:16px">賽45:15</span></p>
+  <p class="sub" style="font-size:38px;margin-top:50px">如果什麼都看透了，還需要信靠神嗎？<br>未來的不確定不是 bug，<span class="accent">是神留給關係的空間。</span></p>
+  <aside class="notes">【2:30–5:30 第一點】如果你已經知道未來每一件事的結局，就不需要信靠神，照劇本演就好。不確定，是神留給我們跟祂建立關係的空間。</aside>
+</section>
+
+<!-- 6 占卜 vs 關係 -->
+<section class="slide">
+  <h2>兩種求問神的方式</h2>
+  <div class="grid2">
+    <div class="card"><h3 class="coral">占卜式</h3><ul><li>我要答案，你不太重要</li><li>想先掌握一切</li><li>求「保證不會錯」</li><li>神＝自動販賣機</li></ul></div>
+    <div class="card"><h3 class="teal">關係式</h3><ul><li>我要你，答案一起走出來</li><li>一步一步跟著走</li><li>錯了也在你手中</li><li>神＝天父、同行者</li></ul></div>
+  </div>
+  <aside class="notes">占卜式其實是想掌控一切：不想讓神介入，只想讓神配合。關係式不是不要方向，而是方向在同行裡被看見。</aside>
+</section>
+
+<!-- 7 約瑟 -->
+<section class="slide">
+  <h2>約瑟的路線圖：當下看，全是錯路</h2>
+  <div class="journey">
+    <div class="jstop down"><div class="dot"></div><div class="t">被丟進坑</div><div class="d">哥哥的嫉妒</div></div>
+    <div class="jstop down"><div class="dot"></div><div class="t">賣去當奴隸</div><div class="d">波提乏家</div></div>
+    <div class="jstop down"><div class="dot"></div><div class="t">冤枉坐牢</div><div class="d">被人忘記</div></div>
+    <div class="jstop up"><div class="dot"></div><div class="t accent">埃及宰相</div><div class="d">保全許多人</div></div>
+  </div>
+  <p class="verse" style="font-size:38px;margin-top:40px">從前你們的意思是要害我，但神的意思原是好的。<span class="ref" style="font-size:26px;margin-left:16px">創50:20</span></p>
+  <aside class="notes">如果約瑟當年能擲筊，大概每次都是笑筊。約瑟在坑裡的時候不知道結局，但神從來沒有缺席。</aside>
+</section>
+
+<!-- 8 金句 -->
+<section class="slide center">
+  <div class="big">神不給你一張地圖，<br><span class="accent">祂把自己給你。</span></div>
+  <aside class="notes">停頓三秒，請大家跟著念一次。時間檢查：約 5:30。</aside>
+</section>
+
+<!-- 9 聖召 = 與誰同行 -->
+<section class="slide">
+  <div class="kicker">二、聖召觀</div>
+  <h2>聖召，不只是「做什麼」，<br>更是「<span class="accent">與誰同行</span>」</h2>
+  <p>聖召最核心的基礎，是<b class="accent">神與人的關係</b>。<br>先有關係，方向是在關係裡慢慢看見的。</p>
+  <aside class="notes">【5:30–8:30 第二點】神的旨意不是密室逃脫，破解錯了就 game over。聖召的核心是關係。</aside>
+</section>
+
+<!-- 10 每個身分都是呼召／神的面具 -->
+<section class="slide">
+  <h2>你現在的每個身分，都是呼召</h2>
+  <div class="masks">
+    <span class="mask">學生</span><span class="mask">兒子／女兒</span><span class="mask">室友</span><span class="mask">打工夥伴</span>
+    <span class="mask">團契同工</span><span class="mask">朋友</span>
+  </div>
+  <p class="sub" style="font-size:36px">你是「<span class="accent">神的面具</span>」——<br>神透過你，去愛身邊的人。<br><b class="accent">神想透過我，去愛誰？</b></p>
+  <aside class="notes">不是只有牧師、宣教士才叫蒙召。舉例：媽媽煮的那頓飯，是神戴著媽媽的面具餵養你；你幫同學講解微積分，是神戴著你的面具服事他。</aside>
+</section>
+
+<!-- 11 自由 -->
+<section class="slide">
+  <h2>在基督裡，你是自由的</h2>
+  <div class="grid2">
+    <div class="card"><h3 class="accent">不必害怕</h3><p>你的身分已經確定，<br>不會因為「選錯一步」<br>就失去神的愛。</p></div>
+    <div class="card"><h3 class="teal">有餘力去愛</h3><p>自由不是只顧自己，<br>而是有力氣<br>去愛神、愛人。</p></div>
+  </div>
+  <p class="sub" style="font-size:32px">問題從「神要我選哪一個？」變成「<span class="accent">在這裡，我怎樣愛神愛人？</span>」</p>
+  <aside class="notes">接著提到：我們做選擇時常常是為了面子、別人的眼光、社群上的比較——帶出下一段「誠實」。時間檢查：約 8:30。</aside>
+</section>
+
+<!-- 12 誠實 -->
+<section class="slide">
+  <div class="kicker">插播：我自己最深的體會</div>
+  <h2>誠實，是最好的策略</h2>
+  <div class="three">
+    <div class="orb accent">對神<small>不在神面前演戲</small></div>
+    <div class="orb teal">對自己<small>不騙自己「我沒事」</small></div>
+    <div class="orb coral">對他人<small>不活在形象裡</small></div>
+  </div>
+  <aside class="notes">【8:30–12:00 誠實】一個連自己都騙的人，很難聽見聖靈的聲音——因為他其實不想聽。這段請放慢，用自己的語氣說。</aside>
+</section>
+
+<!-- 13 三個敵人 -->
+<section class="slide">
+  <h2>誠實的三個敵人</h2>
+  <div class="grid2" style="grid-template-columns:repeat(3,1fr);gap:34px">
+    <div class="card"><h3 class="accent">世界的虛榮</h3><p>按讚數、比較、<br>經營完美形象</p></div>
+    <div class="card"><h3 class="coral">情慾的誘惑</h3><p>想要、現在就要，<br>然後藏起來</p></div>
+    <div class="card"><h3 class="teal">一切謊言</h3><p>騙別人，<br>也騙自己：<br>「大家都這樣」</p></div>
+  </div>
+  <aside class="notes">IG 上的我和凌晨兩點的我，常常是兩個人。一個謊言，往往要十個謊言來圓。</aside>
+</section>
+
+<!-- 14 大衛 -->
+<section class="slide">
+  <h2>「你就是那人！」</h2>
+  <div class="step"><b>1</b><span><span class="coral">情慾</span>：安逸鬆懈中，看見拔示巴，就把她召來（撒下11:1–4）</span></div>
+  <div class="step"><b>2</b><span><span class="accent">虛榮</span>：為了保住王的形象與名聲，不肯承認</span></div>
+  <div class="step"><b>3</b><span><span class="teal">謊言</span>：召回烏利亞掩飾，最後借刀殺人</span></div>
+  <div class="step"><b>4</b><span>拿單：「你就是那人！」（12:7）大衛：「<span class="accent">我得罪耶和華了。</span>」（12:13）</span></div>
+  <p class="sub" style="font-size:32px">「神啊，求你為我造清潔的心，使我裡面重新有正直的靈。」（詩51:10）</p>
+  <aside class="notes">大衛人生最關鍵的一刻，不是打敗歌利亞，而是終於不再遮掩。【可替換：講者個人見證——若使用，大衛故事縮成兩三句】</aside>
+</section>
+
+<!-- 15 十字架 -->
+<section class="slide">
+  <div class="kicker">藥方</div>
+  <h2>十字架的信仰，讓我們<span class="accent">敢被照見</span></h2>
+  <p class="verse" style="font-size:44px;margin-top:40px">如今，那些在基督耶穌裏的就不定罪了。<span class="ref" style="font-size:26px;margin-left:16px">羅8:1</span></p>
+  <p class="sub" style="font-size:36px;margin-top:50px">不被定罪，所以<span class="accent">敢誠實</span>；<br>誠實，所以<span class="accent">走得自由</span>。</p>
+  <aside class="notes">光照下來很痛，我們本能地想躲。但最糟的那個我，基督已經替我擔當了。時間檢查：約 12:00。</aside>
+</section>
+
+<!-- 16 有靈的活人 -->
+<section class="slide">
+  <div class="kicker">三、有靈的活人</div>
+  <h2>跟著聖靈，一步一步</h2>
+  <div class="grid2">
+    <div class="card"><h3 class="accent">不是公式</h3><p>神的帶領很少是神秘記號，<br>而是在關係裡<br>越來越熟悉祂的聲音。</p></div>
+    <div class="card"><h3 class="teal">神掌管時間</h3><p>「凡事都有定期，<br>天下萬務都有定時。」<br><span style="font-size:26px;color:var(--dim)">傳3:1</span></p></div>
+  </div>
+  <p class="sub" style="font-size:30px">平凡的管道：讀經禱告・弟兄姊妹的提醒・良心的感動・處境・時間</p>
+  <aside class="notes">【12:00–14:30 第三點】「有靈的活人」出自創2:7——神吹氣，人才活。像跟好朋友相處久了，不用他開口你也知道他在想什麼。</aside>
+</section>
+
+<!-- 17 修剪 -->
+<section class="slide">
+  <h2>受挫 ≠ 走錯</h2>
+  <p class="verse" style="font-size:42px">凡結果子的，他就修理乾淨，使枝子結果子更多。<span class="ref" style="font-size:26px;margin-left:16px">約15:2</span></p>
+  <p class="sub" style="font-size:36px;margin-top:50px">考試失利、申請被拒、計畫卡住——可能是<span class="accent">修剪</span>。<br>就算走錯了，你仍然屬於基督。</p>
+  <aside class="notes">神可以把那段冤枉路，也編進祂的故事裡。時間檢查：約 14:30。</aside>
+</section>
+
+<!-- 18 亞伯拉罕 / 結語 -->
+<section class="slide center">
+  <div class="kicker">不確定，一路到老</div>
+  <p class="verse" style="border:none;padding:0;font-size:46px">亞伯拉罕因著信……出去的時候，<br><span class="accent">還不知往哪裡去。</span></p>
+  <div class="ref">希伯來書 11:8（那年他 75 歲）</div>
+  <p class="sub" style="font-size:36px">一輩子學習與主親近，與祂同行。</p>
+  <aside class="notes">【14:30–16:00 結尾】不確定性不會在畢業、結婚後消失，會陪我們到老。回到手電筒：燈只照下一步，但拿燈的手一直在。帶領禱告，進入小組。</aside>
+</section>
+
+<!-- 19 小組討論 -->
+<section class="slide">
+  <div class="kicker">小組討論</div>
+  <div class="card" style="margin-bottom:30px"><h3 class="accent">1．占卜式 vs. 關係式</h3><p>回想一個你做過的重要決定，你當時怎麼「求問」神？如果神給的不是地圖而是祂自己，這學期哪個選擇你會換個方式去做？</p></div>
+  <div class="card"><h3 class="teal">2．今天的崗位＋聖靈的感動</h3><p>神可能正透過你去愛誰？分享一次聖靈在你心裡的推動，你怎麼回應？這週你願意踏出的「下一步」是什麼？</p></div>
+  <aside class="notes">第1題追問：你曾希望神直接給答案嗎（隨手翻經文、要記號）？那和與神同行差在哪？
+第2題追問：在這個選擇裡，有沒有哪一部分，是你不敢對神、對自己或對別人誠實的？
+帶領提醒：不急著給答案，鼓勵分享具體經驗；最後彼此為「下一步」禱告。</aside>
+</section>
+
+<!-- 20 參考經文與文獻 -->
+<section class="slide refs">
+  <h2>參考經文與路德文獻</h2>
+  <div class="grid2" style="gap:40px">
+    <div class="card"><h3 class="accent">經文（和合本）</h3>
+      <ul>
+        <li>詩篇 119:105　腳前的燈</li>
+        <li>以賽亞書 45:15　自隱的神</li>
+        <li>創世記 37–50　約瑟</li>
+        <li>撒母耳記下 11–12；詩篇 51　大衛</li>
+        <li>羅馬書 8:1　不定罪</li>
+        <li>創世記 2:7；傳道書 3:1</li>
+        <li>約翰福音 15:1–8　葡萄樹</li>
+        <li>希伯來書 11:8　亞伯拉罕</li>
+      </ul></div>
+    <div class="card"><h3 class="teal">路德與相關文獻</h3>
+      <ul>
+        <li>《基督徒的自由》（1520）</li>
+        <li>《論善工》（1520）</li>
+        <li>《論意志的綑綁》（1525）</li>
+        <li>《加拉太書講義》（1535）</li>
+        <li>《創世記講義》（1535–45）</li>
+        <li>溫格仁 Wingren，<i>Luther on Vocation</i></li>
+        <li>孫玉堃，《藉信得自由》（中華信義神學院碩士論文，2020）</li>
+      </ul></div>
+  </div>
+  <aside class="notes">給有興趣深入的同學：《基督徒的自由》篇幅短，最適合入門。中文版可參考《路德文集》（道聲出版社）、《路德選集》（基督教文藝出版社）。</aside>
+</section>
+
+</div></div>
+<div id="counter"></div>
+<div id="help">← → 換頁　F 全螢幕　N 講者備註</div>
+<div id="notesPanel"></div>
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  const counter=document.getElementById('counter');
+  const progress=document.getElementById('progress');
+  const notesPanel=document.getElementById('notesPanel');
+  let i=0;
+  function fit(){
+    const s=Math.min(innerWidth/1600,innerHeight/900);
+    stage.style.transform='scale('+s+')';
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    counter.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+    const nt=slides[i].querySelector('.notes');
+    notesPanel.textContent='P'+(i+1)+'　'+(nt?nt.textContent.trim():'');
+    history.replaceState(null,'','#slide='+(i+1));
+  }
+  function fromHash(){const m=location.hash.match(/slide=(\d+)/);return m?parseInt(m[1],10)-1:0}
+  addEventListener('resize',fit);
+  addEventListener('hashchange',()=>{const n=fromHash();if(n!==i)show(n)});
+  addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+    else if(e.key==='Home')show(0);
+    else if(e.key==='End')show(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='n'||e.key==='N'){notesPanel.classList.toggle('show')}
+  });
+  stage.addEventListener('click',e=>{
+    const r=stage.getBoundingClientRect();
+    (e.clientX-r.left)<r.width*0.3?show(i-1):show(i+1);
+  });
+  let tx=null;
+  addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);tx=null});
+  const lamp=document.getElementById('s-lamp');
+  lamp.addEventListener('mousemove',e=>{
+    const r=stage.getBoundingClientRect();
+    lamp.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    lamp.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+  fit(); show(fromHash());
+})();
+</script>
+</body>
+</html>
